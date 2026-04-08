@@ -167,6 +167,44 @@ The skill assumes the active repository contains a pipeline close to this shape:
 
 If the current repo does not match this shape, the skill should first locate the correct repo root or decline to use repo-specific commands.
 
+## Compatibility
+
+- Best fit: repos that already have runnable localization or dubbing entry points and produce inspectable artifacts in a `workspace/` directory
+- Expected commands: `scripts/process_single.py`, `scripts/process_batch.py`, and optionally `scripts/debug_alignment.py`
+- Expected outputs: source and translated subtitles, synthesized or cloned voiceover audio, and a manifest-like run summary
+- Language coverage: not limited to Chinese and English; the skill is intended for any source and target language pair that the underlying repo and models support
+- Platform coverage: Codex, Claude Code, OpenClaw, and opencode, installed as a skill folder rather than as a standalone plugin package
+
+## Non-goals
+
+- This repo does not provide the localization engine itself; it packages instructions for operating a compatible repo
+- It does not guarantee that any particular TTS, translation, or voice-cloning backend is installed or working in the target project
+- It is not a generic video editor, subtitle authoring tool, or model-serving framework
+- It does not normalize every possible repo layout; if a target repo diverges heavily from the expected shape, the skill should adapt cautiously or decline repo-specific actions
+- It is not distributed as an Anthropic plugin manifest or an opencode npm plugin
+
+## FAQ
+
+### Can I install this on Claude Code?
+
+Yes. Install it as a skill into `~/.claude/skills`, or into a repo-local `.claude/skills` directory if you want project-scoped behavior.
+
+### Is this only for Chinese-to-English dubbing?
+
+No. The reference workflow came from a Chinese-to-English pipeline, but the skill naming and instructions are intentionally broader. If the repo supports other language pairs, the skill should work with those too.
+
+### Does this repository include the actual dubbing models?
+
+No. The target repo is expected to provide the scripts, runtime, and model integrations. This repository only packages the skill and installation helpers.
+
+### Why does opencode need extra configuration?
+
+opencode discovers skills through `opencode.json -> skills.paths`. The installer updates that config so the installed skill directory can be found.
+
+### When should I use `--line-sync`?
+
+Use it when subtitle-to-speech timing is drifting because TTS chunks are being merged too aggressively. It trades some speed for tighter per-line alignment.
+
 ## Repository Layout
 
 ```text
