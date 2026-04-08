@@ -209,6 +209,7 @@ Use it when subtitle-to-speech timing is drifting because TTS chunks are being m
 
 ```text
 .
+├── RELEASE_CHECKLIST.md
 ├── README.md
 ├── LICENSE
 ├── scripts/
@@ -221,6 +222,10 @@ Use it when subtitle-to-speech timing is drifting because TTS chunks are being m
 ```
 
 The skill itself lives entirely inside `video-localization-pipeline/`. Repository-level files are only for publishing, installation, and maintenance.
+
+## Release Process
+
+Use [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md) before publishing a new version. It captures the repeatable checks for skill metadata, installer validation, package shape, and smoke-test prompts across supported platforms.
 
 ## Notes For Publishing
 
