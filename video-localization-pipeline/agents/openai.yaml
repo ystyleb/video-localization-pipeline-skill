@@ -1,0 +1,10 @@
+interface:
+  display_name: "Video Localization Pipeline"
+  short_description: "Generate and debug multilingual video versions"
+  icon_small: "./assets/video-localization-pipeline-small.svg"
+  icon_large: "./assets/video-localization-pipeline.svg"
+  brand_color: "#FF5B3F"
+  default_prompt: "Use $video-localization-pipeline to generate a localized version of this video, inspect manifest outputs, or debug line-sync timing in a video localization repo."
+
+policy:
+  allow_implicit_invocation: true
