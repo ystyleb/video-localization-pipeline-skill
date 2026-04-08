@@ -16,22 +16,85 @@ The skill is designed for repos that already expose a similar workflow and file 
 
 ## Install
 
-Clone this repository anywhere, then install the skill into Codex:
+This package is distributed as a skill folder, not as an Anthropic-style Claude plugin manifest.
+
+That means:
+
+- On Codex, Claude Code, and OpenClaw, install it into the platform's `skills` directory.
+- On opencode, install it into a skills directory and make sure that directory is listed in `opencode.json -> skills.paths`.
+
+The bundled installer supports all four targets.
+
+### Codex
 
 ```bash
-./scripts/install.sh
+./scripts/install.sh --platform codex
 ```
 
-By default, this creates a symlink at:
+Default destination:
 
 ```bash
 ${CODEX_HOME:-$HOME/.codex}/skills/video-localization-pipeline
 ```
 
-If you prefer a physical copy instead of a symlink:
+### Claude Code
+
+User-level install:
 
 ```bash
-./scripts/install.sh --copy
+./scripts/install.sh --platform claude
+```
+
+Default destination:
+
+```bash
+${CLAUDE_HOME:-$HOME/.claude}/skills/video-localization-pipeline
+```
+
+Project-level install:
+
+```bash
+./scripts/install.sh --platform claude --target-root /path/to/repo/.claude/skills
+```
+
+### OpenClaw
+
+```bash
+./scripts/install.sh --platform openclaw
+```
+
+Default destination:
+
+```bash
+${OPENCLAW_HOME:-$HOME/.openclaw}/skills/video-localization-pipeline
+```
+
+### opencode
+
+```bash
+./scripts/install.sh --platform opencode
+```
+
+Default destination:
+
+```bash
+${OPENCODE_HOME:-$HOME/.config/opencode}/skills/video-localization-pipeline
+```
+
+For opencode, the installer also updates:
+
+```bash
+${OPENCODE_HOME:-$HOME/.config/opencode}/opencode.json
+```
+
+It ensures the chosen skills root is present in `skills.paths`.
+
+### Copy Instead Of Symlink
+
+Append `--copy` on any platform if you prefer a physical copy:
+
+```bash
+./scripts/install.sh --platform codex --copy
 ```
 
 ## Repository Layout
@@ -86,3 +149,5 @@ If the current repo does not match this shape, the skill should first locate the
 - Put repository-level docs and tooling at the repo root, not inside the skill folder.
 - Update `video-localization-pipeline/agents/openai.yaml` if the display name, prompt, or branding changes.
 - Revalidate the skill after edits if you have access to the Codex skill validation tooling.
+- For Claude Code support, keep treating this package as a skill install, not a plugin manifest.
+- For opencode support, keep the installer aligned with `opencode.json` `skills.paths` behavior.
